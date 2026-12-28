@@ -1,0 +1,1474 @@
+:root {
+  /* Тёмная системная схема элементов браузера */
+  color-scheme: dark;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --bg: #0a0c09;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --panel: #1b2017;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --card: #2a3421;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --ink: #edf1e8;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --muted: #b8c5ae;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --border: #46543b;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --accent: #536b38;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --blue: #d6e8ac;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --success: #b8e889;
+  /* Переменная палитры; меняет оформление во всех местах, где используется. */
+  --bad: #ffc1ba;
+}
+* {
+  /* Включаем рамку и отступы в заданный размер */
+  box-sizing: border-box;
+}
+body {
+  /* Внешние отступы */
+  margin: 0;
+  /* Цвет или слой фона */
+  background: var(--bg);
+  /* Цвет текста */
+  color: var(--ink);
+  font:
+    17px/1.35 system-ui,
+    "Segoe UI",
+    sans-serif;
+}
+main {
+  /* Максимальная ширина */
+  max-width: 1240px;
+  /* Внешние отступы */
+  margin: auto;
+  /* Внутренние отступы */
+  padding: 12px 18px 14px;
+}
+header {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Распределение элементов по основной оси */
+  justify-content: space-between;
+  /* Расстояние между элементами сетки или flex */
+  gap: 12px;
+  /* Цвет или слой фона */
+  background: var(--card);
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid var(--border);
+  /* Скругление углов */
+  border-radius: 16px;
+  /* Внутренние отступы */
+  padding: 13px 20px;
+}
+h1 {
+  /* Размер шрифта */
+  font-size: 30px;
+  /* Высота строки */
+  line-height: 1.12;
+  /* Внешние отступы */
+  margin: 3px 0;
+}
+header p {
+  /* Внешние отступы */
+  margin: 4px 0 0;
+  /* Цвет текста */
+  color: var(--muted);
+  /* Размер шрифта */
+  font-size: 15px;
+}
+.eyebrow {
+  /* Размер шрифта */
+  font-size: 11px;
+  /* Насыщенность шрифта */
+  font-weight: 800;
+  /* Промежуток между буквами */
+  letter-spacing: 0.085em;
+  /* Регистр текста */
+  text-transform: uppercase;
+  /* Цвет текста */
+  color: #c4d2b7;
+}
+.stats {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Разрешаем или запрещаем перенос на новую строку */
+  flex-wrap: wrap;
+  /* Распределение элементов по основной оси */
+  justify-content: flex-end;
+  /* Расстояние между элементами сетки или flex */
+  gap: 6px;
+}
+.stats span,
+.badge {
+  /* Размер шрифта */
+  font-size: 13px;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+  /* Скругление углов */
+  border-radius: 20px;
+  /* Внутренние отступы */
+  padding: 6px 11px;
+  /* Цвет или слой фона */
+  background: #313e28;
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid #566944;
+  /* Обработка пробелов и переносов */
+  white-space: nowrap;
+}
+nav {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Расстояние между элементами сетки или flex */
+  gap: 8px;
+  /* Внешние отступы */
+  margin: 9px 0;
+}
+button,
+select,
+input {
+  /* Шрифт, размер и межстрочный интервал */
+  font: inherit;
+  /* Цвет текста */
+  color: var(--ink);
+  /* Цвет или слой фона */
+  background: #283323;
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid var(--border);
+  /* Скругление углов */
+  border-radius: 10px;
+  /* Внутренние отступы */
+  padding: 10px 12px;
+  /* Минимальная высота */
+  min-height: 44px;
+  /* Минимальная ширина */
+  min-width: 0;
+}
+button {
+  /* Насыщенность шрифта */
+  font-weight: 700;
+  /* Вид курсора при наведении */
+  cursor: pointer;
+  /* Высота строки */
+  line-height: 1.15;
+}
+button:disabled,
+select:disabled {
+  /* Прозрачность */
+  opacity: 0.52;
+  /* Вид курсора при наведении */
+  cursor: not-allowed;
+}
+button:hover:not(:disabled) {
+  /* Цвет или слой фона */
+  background: #37462a;
+}
+button.primary,
+.selected {
+  /* Цвет или слой фона */
+  background: var(--accent);
+  /* Цвет рамки */
+  border-color: #7a9850;
+}
+button.primary:hover:not(:disabled) {
+  /* Цвет или слой фона */
+  background: #617d40;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  /* Внешний контур фокуса */
+  outline: 2px solid #c3e474;
+  /* Расстояние контура от элемента */
+  outline-offset: 3px;
+}
+input,
+select {
+  /* Ширина */
+  width: 100%;
+}
+label {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Направление flex-контейнера */
+  flex-direction: column;
+  /* Расстояние между элементами сетки или flex */
+  gap: 4px;
+  /* Минимальная ширина */
+  min-width: 0;
+  /* Размер шрифта */
+  font-size: 13px;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+  /* Цвет текста */
+  color: #cbd7c1;
+}
+#training {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 310px minmax(0, 1fr);
+  /* Расстояние между элементами сетки или flex */
+  gap: 14px;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: start;
+}
+.sidebar {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Направление flex-контейнера */
+  flex-direction: column;
+  /* Расстояние между элементами сетки или flex */
+  gap: 9px;
+}
+.setup,
+.block-list,
+.card,
+.manage {
+  /* Цвет или слой фона */
+  background: var(--panel);
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid var(--border);
+  /* Скругление углов */
+  border-radius: 14px;
+  /* Внутренние отступы */
+  padding: 13px;
+}
+.setup {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 8px;
+}
+.setup > label:first-child,
+.setup > label:nth-child(2),
+.sound,
+.muted#micStatus,
+#roundLock {
+  /* Колонки, которые занимает элемент */
+  grid-column: 1/-1;
+}
+.sound {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 8px;
+}
+.setup select {
+  /* Внутренние отступы */
+  padding: 7px;
+  /* Минимальная высота */
+  min-height: 38px;
+  /* Размер шрифта */
+  font-size: 14px;
+}
+.setup button {
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Минимальная высота */
+  min-height: 40px;
+  /* Внутренние отступы */
+  padding: 7px 8px;
+}
+.muted {
+  /* Цвет текста */
+  color: var(--muted);
+  /* Размер шрифта */
+  font-size: 12px;
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+}
+#micStatus:empty,
+#roundLock:empty {
+  /* Способ размещения элемента и дочерних элементов */
+  display: none;
+}
+.locked {
+  /* Цвет текста */
+  color: #c5e1a3;
+}
+.block-list h3 {
+  /* Внешние отступы */
+  margin: 0 0 5px;
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Цвет текста */
+  color: #d7e1ca;
+}
+.block-row {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Распределение элементов по основной оси */
+  justify-content: space-between;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Расстояние между элементами сетки или flex */
+  gap: 8px;
+  /* Внутренние отступы */
+  padding: 5px 0;
+  /* Верхняя рамка */
+  border-top: 1px solid #35462d;
+  /* Минимальная ширина */
+  min-width: 0;
+}
+.block-row > div {
+  /* Минимальная ширина */
+  min-width: 0;
+}
+.block-row .de {
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+}
+.block-row .ru {
+  /* Размер шрифта */
+  font-size: 12px;
+  /* Цвет текста */
+  color: var(--muted);
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+}
+.block-row button {
+  /* Внутренние отступы */
+  padding: 4px 7px;
+  /* Минимальная высота */
+  min-height: 32px;
+  /* Минимальная ширина */
+  min-width: 37px;
+}
+.block-row.current .de {
+  /* Цвет текста */
+  color: #d2eca6;
+}
+.block-row.finished {
+  /* Прозрачность */
+  opacity: 0.78;
+}
+.progress-label {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Распределение элементов по основной оси */
+  justify-content: space-between;
+  /* Цвет текста */
+  color: var(--muted);
+  /* Размер шрифта */
+  font-size: 13px;
+  /* Внешние отступы */
+  margin: 0 0 4px;
+}
+.progress {
+  /* Высота */
+  height: 8px;
+  /* Цвет или слой фона */
+  background: #333e2a;
+  /* Скругление углов */
+  border-radius: 12px;
+  /* Как обрабатывается выход содержимого за границы */
+  overflow: hidden;
+}
+.progress > div {
+  /* Высота */
+  height: 100%;
+  /* Ширина */
+  width: 0;
+  /* Цвет или слой фона */
+  background: #b9e45e;
+}
+.work {
+  /* Минимальная ширина */
+  min-width: 0;
+}
+.card {
+  /* Внешний отступ сверху */
+  margin-top: 9px;
+  /* Внутренние отступы */
+  padding: 18px 22px;
+  /* Выравнивание текста */
+  text-align: center;
+  /* Минимальная высота */
+  min-height: 330px;
+}
+.card-top {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Распределение элементов по основной оси */
+  justify-content: space-between;
+  /* Расстояние между элементами сетки или flex */
+  gap: 10px;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Выравнивание текста */
+  text-align: left;
+}
+.badge {
+  /* Цвет или слой фона */
+  background: #34452c;
+  /* Цвет текста */
+  color: #d1e4b7;
+}
+.instruction {
+  /* Цвет текста */
+  color: var(--muted);
+  /* Размер шрифта */
+  font-size: 15px;
+  /* Внешний отступ сверху */
+  margin-top: 12px;
+}
+.word {
+  /* Размер шрифта */
+  font-size: clamp(25px, 3.8vw, 48px);
+  /* Насыщенность шрифта */
+  font-weight: 800;
+  /* Высота строки */
+  line-height: 1.14;
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+  /* Внешние отступы */
+  margin: 16px 0 8px;
+}
+.translation {
+  /* Размер шрифта */
+  font-size: clamp(18px, 2.1vw, 26px);
+  /* Цвет текста */
+  color: var(--blue);
+  /* Насыщенность шрифта */
+  font-weight: 600;
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+  /* Минимальная высота */
+  min-height: 1.3em;
+  /* Внешние отступы */
+  margin: 8px 0 16px;
+}
+.row {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Распределение элементов по основной оси */
+  justify-content: center;
+  /* Разрешаем или запрещаем перенос на новую строку */
+  flex-wrap: wrap;
+  /* Расстояние между элементами сетки или flex */
+  gap: 8px;
+}
+.row button {
+  /* Минимальная ширина */
+  min-width: 120px;
+}
+.options {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 7px;
+  /* Внешние отступы */
+  margin: 9px 0;
+}
+.options:empty {
+  /* Внешние отступы */
+  margin: 0;
+}
+.options button {
+  /* Выравнивание текста */
+  text-align: left;
+  /* Перенос длинных слов */
+  overflow-wrap: anywhere;
+}
+.options button.correct {
+  /* Цвет рамки */
+  border-color: #84bd69;
+  /* Цвет или слой фона */
+  background: #2d4b28;
+  /* Цвет текста */
+  color: #d5ffc0;
+  /* Прозрачность */
+  opacity: 1;
+}
+.options button.wrong {
+  /* Цвет рамки */
+  border-color: #b56b7a;
+  /* Цвет или слой фона */
+  background: #4b3036;
+  /* Цвет текста */
+  color: #ffd2d4;
+  /* Прозрачность */
+  opacity: 1;
+}
+#feedback {
+  /* Насыщенность шрифта */
+  font-weight: 700;
+  /* Цвет текста */
+  color: var(--success);
+  /* Внешние отступы */
+  margin: 7px 0;
+}
+#feedback.bad {
+  /* Цвет текста */
+  color: var(--bad);
+}
+#feedback:empty,
+#transcript:empty {
+  /* Способ размещения элемента и дочерних элементов */
+  display: none;
+}
+#actions {
+  /* Внешний отступ сверху */
+  margin-top: 12px;
+}
+#exampleBox {
+  /* Верхняя рамка */
+  border-top: 1px solid var(--border);
+  /* Внешний отступ сверху */
+  margin-top: 14px;
+  /* Внутренний отступ сверху */
+  padding-top: 10px;
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Распределение элементов по основной оси */
+  justify-content: center;
+  /* Расстояние между элементами сетки или flex */
+  gap: 10px;
+  /* Размер шрифта */
+  font-size: 15px;
+  /* Цвет текста */
+  color: #d2e3bf;
+}
+#exampleBox button {
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Минимальная высота */
+  min-height: 36px;
+  /* Внутренние отступы */
+  padding: 6px 9px;
+  /* Минимальная ширина */
+  min-width: 92px;
+}
+.hint {
+  /* Размер шрифта */
+  font-size: 13px;
+  /* Цвет текста */
+  color: var(--muted);
+  /* Внешние отступы */
+  margin: 10px 4px;
+  /* Высота строки */
+  line-height: 1.35;
+}
+.manage {
+  /* Внешний отступ снизу */
+  margin-bottom: 10px;
+}
+.manage summary {
+  /* Вид курсора при наведении */
+  cursor: pointer;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+}
+.add-form {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 9px;
+  /* Внутренний отступ сверху */
+  padding-top: 10px;
+}
+.add-form button {
+  /* Колонки, которые занимает элемент */
+  grid-column: 1/-1;
+}
+.word-row {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Распределение элементов по основной оси */
+  justify-content: space-between;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Расстояние между элементами сетки или flex */
+  gap: 10px;
+  /* Внутренние отступы */
+  padding: 12px;
+  /* Нижняя рамка */
+  border-bottom: 1px solid var(--border);
+  /* Цвет или слой фона */
+  background: var(--panel);
+}
+.word-row .de {
+  /* Размер шрифта */
+  font-size: 18px;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+}
+.word-row .ru {
+  /* Цвет текста */
+  color: var(--muted);
+}
+.word-row .small {
+  /* Размер шрифта */
+  font-size: 12px;
+  /* Цвет текста */
+  color: var(--muted);
+}
+.ops {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Расстояние между элементами сетки или flex */
+  gap: 6px;
+  /* Сжатие элемента при недостатке места */
+  flex-shrink: 0;
+}
+.ops button {
+  /* Минимальная ширина */
+  min-width: 42px;
+}
+.export {
+  /* Внешний отступ сверху */
+  margin-top: 12px;
+}
+.file-button {
+  /* Способ размещения элемента и дочерних элементов */
+  display: inline-flex;
+  /* Распределение элементов по основной оси */
+  justify-content: center;
+  /* Выравнивание элементов по поперечной оси */
+  align-items: center;
+  /* Внутренние отступы */
+  padding: 8px;
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid var(--border);
+  /* Скругление углов */
+  border-radius: 10px;
+  /* Вид курсора при наведении */
+  cursor: pointer;
+}
+.file-button input {
+  /* Максимальная ширина */
+  max-width: 0;
+  /* Максимальная высота */
+  max-height: 0;
+  /* Минимальная высота */
+  min-height: 0;
+  /* Прозрачность */
+  opacity: 0;
+  /* Внутренние отступы */
+  padding: 0;
+}
+footer {
+  /* Внешний отступ сверху */
+  margin-top: 8px;
+  /* Цвет текста */
+  color: var(--muted);
+  /* Размер шрифта */
+  font-size: 11px;
+}
+footer a {
+  /* Цвет текста */
+  color: var(--blue);
+}
+[hidden] {
+  /* Способ размещения элемента и дочерних элементов */
+  display: none !important;
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 900px) and (max-height: 800px) {
+  main {
+    /* Внутренний отступ сверху */
+    padding-top: 7px;
+  }
+  header {
+    /* Внутренние отступы */
+    padding: 9px 16px;
+  }
+  nav {
+    /* Внешние отступы */
+    margin: 7px 0;
+  }
+  .setup {
+    /* Внутренние отступы */
+    padding: 9px;
+    /* Расстояние между элементами сетки или flex */
+    gap: 6px;
+  }
+  .setup select {
+    /* Минимальная высота */
+    min-height: 32px;
+    /* Внутренние отступы */
+    padding: 4px;
+  }
+  .setup button {
+    /* Минимальная высота */
+    min-height: 32px;
+  }
+  .block-list {
+    /* Внутренние отступы */
+    padding: 8px 10px;
+  }
+  .block-row {
+    /* Внутренние отступы */
+    padding: 3px 0;
+  }
+  .block-row button {
+    /* Минимальная высота */
+    min-height: 28px;
+  }
+  .block-row .ru {
+    /* Размер шрифта */
+    font-size: 11px;
+  }
+  .card {
+    /* Внутренние отступы */
+    padding: 14px 18px;
+  }
+  .word {
+    /* Внешний отступ сверху */
+    margin-top: 9px;
+    /* Размер шрифта */
+    font-size: clamp(26px, 3.4vw, 43px);
+  }
+  .translation {
+    /* Внешний отступ снизу */
+    margin-bottom: 9px;
+  }
+  #exampleBox {
+    /* Внешний отступ сверху */
+    margin-top: 10px;
+  }
+  .hint {
+    /* Внешний отступ сверху */
+    margin-top: 7px;
+  }
+  .word-row {
+    /* Размер шрифта */
+    font-size: 16px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (max-width: 899px) {
+  main {
+    /* Внутренние отступы */
+    padding: 8px;
+    /* Максимальная ширина */
+    max-width: 700px;
+  }
+  header {
+    /* Способ размещения элемента и дочерних элементов */
+    display: block;
+    /* Внутренние отступы */
+    padding: 11px 12px;
+  }
+  .stats {
+    /* Распределение элементов по основной оси */
+    justify-content: flex-start;
+    /* Внешний отступ сверху */
+    margin-top: 8px;
+  }
+  .stats span {
+    /* Размер шрифта */
+    font-size: 11px;
+    /* Внутренние отступы */
+    padding: 4px 6px;
+  }
+  h1 {
+    /* Размер шрифта */
+    font-size: 26px;
+  }
+  header p {
+    /* Размер шрифта */
+    font-size: 13px;
+  }
+  nav {
+    /* Расстояние между элементами сетки или flex */
+    gap: 5px;
+  }
+  nav button {
+    /* Правила растягивания и сжатия flex-элемента */
+    flex: 1;
+    /* Размер шрифта */
+    font-size: 13px;
+    /* Внутренние отступы */
+    padding: 7px 5px;
+  }
+  #training {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: minmax(0, 1fr);
+    /* Расстояние между элементами сетки или flex */
+    gap: 9px;
+  }
+  .work {
+    /* Строка, которую занимает элемент */
+    grid-row: 1;
+  }
+  .sidebar {
+    /* Строка, которую занимает элемент */
+    grid-row: 2;
+  }
+  .setup {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr 1fr;
+  }
+  .setup > label:first-child,
+  .setup > label:nth-child(2) {
+    /* Колонки, которые занимает элемент */
+    grid-column: auto;
+  }
+  .word {
+    /* Размер шрифта */
+    font-size: clamp(26px, 7vw, 39px);
+  }
+  .translation {
+    /* Размер шрифта */
+    font-size: 20px;
+  }
+  .card {
+    /* Внутренние отступы */
+    padding: 13px 12px;
+    /* Минимальная высота */
+    min-height: 0;
+  }
+  .card-top {
+    /* Выравнивание элементов по поперечной оси */
+    align-items: flex-start;
+  }
+  .badge {
+    /* Размер шрифта */
+    font-size: 10px;
+    /* Внутренние отступы */
+    padding: 4px 5px;
+  }
+  .eyebrow {
+    /* Размер шрифта */
+    font-size: 10px;
+  }
+  .instruction {
+    /* Размер шрифта */
+    font-size: 13px;
+    /* Внешний отступ сверху */
+    margin-top: 9px;
+  }
+  .card .row button {
+    /* Правила растягивания и сжатия flex-элемента */
+    flex: 1 1 112px;
+    /* Размер шрифта */
+    font-size: 15px;
+    /* Минимальная высота */
+    min-height: 45px;
+    /* Внутренние отступы */
+    padding: 8px;
+  }
+  .options {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr;
+  }
+  .row button {
+    /* Минимальная ширина */
+    min-width: 0;
+  }
+  #exampleBox {
+    /* Способ размещения элемента и дочерних элементов */
+    display: block;
+  }
+  #exampleBox button {
+    /* Внешний отступ сверху */
+    margin-top: 6px;
+  }
+  .block-list {
+    /* Способ размещения элемента и дочерних элементов */
+    display: none;
+  }
+  .add-form {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr;
+  }
+  .word-row .de {
+    /* Размер шрифта */
+    font-size: 16px;
+  }
+  .ops {
+    /* Направление flex-контейнера */
+    flex-direction: column;
+  }
+  .word-row .ru {
+    /* Размер шрифта */
+    font-size: 14px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    /* Поведение прокрутки */
+    scroll-behavior: auto !important;
+  }
+}
+.voicebar {
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 6px;
+  /* Внешний отступ снизу */
+  margin-bottom: 8px;
+}
+.voicebar button {
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Минимальная высота */
+  min-height: 38px;
+  /* Внутренние отступы */
+  padding: 8px;
+}
+.voicebar #micStatus {
+  /* Колонки, которые занимает элемент */
+  grid-column: 1/-1;
+  /* Минимальная высота */
+  min-height: 1em;
+}
+.voicebar #micStatus:empty {
+  /* Способ размещения элемента и дочерних элементов */
+  display: none;
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 1024px) {
+  #training {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 238px minmax(0, 1fr) 260px;
+    /* Именованные области CSS Grid */
+    grid-template-areas: "setup work list";
+    /* Расстояние между элементами сетки или flex */
+    gap: 10px;
+  }
+  .sidebar {
+    /* Способ размещения элемента и дочерних элементов */
+    display: contents;
+  }
+  .setup {
+    /* Место элемента в сетке */
+    grid-area: setup;
+    /* Способ размещения элемента и дочерних элементов */
+    display: block;
+  }
+  .setup > label,
+  .setup > .sound,
+  .setup > #roundLock {
+    /* Внешний отступ снизу */
+    margin-bottom: 10px;
+  }
+  .block-list {
+    /* Место элемента в сетке */
+    grid-area: list;
+  }
+  .work {
+    /* Место элемента в сетке */
+    grid-area: work;
+  }
+  .block-row {
+    /* Внутренние отступы */
+    padding: 5px 0;
+  }
+  .card {
+    /* Внутренние отступы */
+    padding: 15px 16px;
+  }
+  .word {
+    /* Размер шрифта */
+    font-size: clamp(25px, 3.2vw, 42px);
+  }
+  .translation {
+    /* Размер шрифта */
+    font-size: 20px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .setup > label,
+  .setup > .sound,
+  .setup > #roundLock {
+    /* Внешний отступ снизу */
+    margin-bottom: 7px;
+  }
+  .block-row {
+    /* Внутренние отступы */
+    padding: 3px 0;
+  }
+  .card {
+    /* Минимальная высота */
+    min-height: 0;
+  }
+  .word {
+    /* Внешний отступ сверху */
+    margin-top: 8px;
+  }
+  .card-top .badge {
+    /* Размер шрифта */
+    font-size: 11px;
+  }
+  .exampleBox {
+    /* Внешний отступ сверху */
+    margin-top: 8px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (max-width: 899px) {
+  .voicebar {
+    /* Расстояние между элементами сетки или flex */
+    gap: 5px;
+  }
+  .voicebar button {
+    /* Размер шрифта */
+    font-size: 13px;
+    /* Минимальная высота */
+    min-height: 43px;
+  }
+  .voicebar #micStatus {
+    /* Размер шрифта */
+    font-size: 11px;
+  }
+  .setup {
+    /* Внешний отступ сверху */
+    margin-top: 3px;
+  }
+}
+
+.voices {
+  /* Колонки, которые занимает элемент */
+  grid-column: 1/-1;
+  /* Способ размещения элемента и дочерних элементов */
+  display: grid;
+  /* Количество и ширина колонок CSS Grid */
+  grid-template-columns: 1fr;
+  /* Расстояние между элементами сетки или flex */
+  gap: 6px;
+  /* Внешний отступ снизу */
+  margin-bottom: 8px;
+}
+.voices select {
+  /* Максимальная ширина */
+  max-width: 100%;
+}
+.choice-row {
+  /* Способ размещения элемента и дочерних элементов */
+  display: flex;
+  /* Расстояние между элементами сетки или flex */
+  gap: 4px;
+  /* Минимальная ширина */
+  min-width: 0;
+}
+.choice-row .choice {
+  /* Правила растягивания и сжатия flex-элемента */
+  flex: 1;
+  /* Минимальная ширина */
+  min-width: 0;
+  /* Минимальная высота */
+  min-height: 44px;
+  /* Выравнивание текста */
+  text-align: left;
+  /* Внутренние отступы */
+  padding: 9px 10px;
+}
+.choice-row .choice-sound {
+  /* Правила растягивания и сжатия flex-элемента */
+  flex: 0 0 42px;
+  /* Внутренние отступы */
+  padding: 5px;
+  /* Минимальная высота */
+  min-height: 44px;
+}
+.testing .translation.test-prompt {
+  /* Размер шрифта */
+  font-size: 14px;
+  /* Минимальная высота */
+  min-height: 0;
+  /* Внешние отступы */
+  margin: 4px 0 9px;
+}
+.testing .word {
+  /* Размер шрифта */
+  font-size: clamp(23px, 3vw, 35px);
+  /* Внешние отступы */
+  margin: 8px 0;
+}
+.testing #actions {
+  /* Внешний отступ сверху */
+  margin-top: 7px;
+}
+.testing #options {
+  /* Внешние отступы */
+  margin: 8px 0;
+}
+.testing .instruction {
+  /* Внешний отступ сверху */
+  margin-top: 7px;
+}
+.testing .card-top .badge {
+  /* Обработка пробелов и переносов */
+  white-space: nowrap;
+}
+.testing #speakButtons button {
+  /* Минимальная высота */
+  min-height: 38px;
+  /* Внутренние отступы */
+  padding: 7px 10px;
+}
+.testing .translation {
+  /* Размер шрифта */
+  font-size: 16px;
+  /* Внешние отступы */
+  margin: 6px 0;
+}
+.testing .choice {
+  /* Размер шрифта */
+  font-size: 16px;
+}
+.testing #feedback {
+  /* Внешние отступы */
+  margin: 4px 0;
+}
+.testing #transcript {
+  /* Размер шрифта */
+  font-size: 11px;
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 1024px) {
+  #training:has(.testing) {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 238px minmax(0, 1fr);
+    /* Именованные области CSS Grid */
+    grid-template-areas: "setup work";
+  }
+  .testing .options {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr 1fr;
+  }
+  .testing {
+    /* Внутренние отступы */
+    padding: 10px 15px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 900px) and (max-height: 800px) {
+  .voices {
+    /* Расстояние между элементами сетки или flex */
+    gap: 4px;
+    /* Внешний отступ снизу */
+    margin-bottom: 5px;
+  }
+  .testing .choice,
+  .testing .choice-sound {
+    /* Минимальная высота */
+    min-height: 41px;
+  }
+  .testing .card-top {
+    /* Внешние отступы */
+    margin: 0;
+  }
+  .testing .translation {
+    /* Внешние отступы */
+    margin: 4px 0;
+  }
+  .testing #actions button {
+    /* Минимальная высота */
+    min-height: 38px;
+    /* Внутренние отступы */
+    padding: 7px 10px;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (max-width: 899px) {
+  .testing .options {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr;
+    /* Расстояние между элементами сетки или flex */
+    gap: 5px;
+  }
+  .testing .choice,
+  .testing .choice-sound {
+    /* Минимальная высота */
+    min-height: 43px;
+  }
+  .testing .choice {
+    /* Размер шрифта */
+    font-size: 16px;
+    /* Внутренние отступы */
+    padding: 8px 9px;
+  }
+  .testing #actions button {
+    /* Размер шрифта */
+    font-size: 13px;
+    /* Минимальная высота */
+    min-height: 39px;
+  }
+  .testing .word {
+    /* Размер шрифта */
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+  .testing .translation {
+    /* Размер шрифта */
+    font-size: 15px;
+  }
+  .voices {
+    /* Количество и ширина колонок CSS Grid */
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (min-width: 900px) and (max-height: 800px) {
+  main {
+    /* Внутренний отступ снизу */
+    padding-bottom: 3px;
+  }
+  footer {
+    /* Внешний отступ сверху */
+    margin-top: 3px;
+    /* Размер шрифта */
+    font-size: 10px;
+  }
+  .testing .choice,
+  .testing .choice-sound {
+    /* Минимальная высота */
+    min-height: 40px;
+  }
+  .testing .options {
+    /* Расстояние между элементами сетки или flex */
+    gap: 5px;
+  }
+  .testing .row {
+    /* Расстояние между элементами сетки или flex */
+    gap: 5px;
+  }
+  .testing #actions {
+    /* Внешний отступ сверху */
+    margin-top: 5px;
+  }
+  .hint {
+    /* Внешние отступы */
+    margin: 5px 4px;
+    /* Высота строки */
+    line-height: 1.2;
+  }
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (max-width: 899px) {
+  main:has(.testing) header {
+    /* Внутренние отступы */
+    padding: 7px 10px;
+  }
+  main:has(.testing) header p {
+    /* Способ размещения элемента и дочерних элементов */
+    display: none;
+  }
+  main:has(.testing) h1 {
+    /* Размер шрифта */
+    font-size: 23px;
+    /* Внешние отступы */
+    margin: 2px 0;
+  }
+  main:has(.testing) .stats {
+    /* Внешний отступ сверху */
+    margin-top: 4px;
+  }
+  main:has(.testing) nav {
+    /* Внешние отступы */
+    margin: 6px 0;
+  }
+  main:has(.testing) .voicebar {
+    /* Внешний отступ снизу */
+    margin-bottom: 5px;
+  }
+  main:has(.testing) .voicebar button {
+    /* Минимальная высота */
+    min-height: 37px;
+    /* Внутренние отступы */
+    padding: 5px;
+  }
+  main:has(.testing) .voicebar #micStatus {
+    /* Размер шрифта */
+    font-size: 10px;
+  }
+  .testing {
+    /* Внешний отступ сверху */
+    margin-top: 6px;
+    /* Внутренние отступы */
+    padding: 9px 10px;
+  }
+  .testing .options {
+    /* Расстояние между элементами сетки или flex */
+    gap: 4px;
+    /* Внешние отступы */
+    margin: 5px 0;
+  }
+  .testing .choice,
+  .testing .choice-sound {
+    /* Минимальная высота */
+    min-height: 40px;
+    /* Внутренние отступы */
+    padding: 6px 8px;
+  }
+  .testing .instruction {
+    /* Внешний отступ сверху */
+    margin-top: 5px;
+  }
+  .testing .word {
+    /* Внешние отступы */
+    margin: 5px 0;
+  }
+  .testing .translation.test-prompt {
+    /* Внешние отступы */
+    margin: 2px 0 5px;
+  }
+  .testing #speakButtons button {
+    /* Минимальная высота */
+    min-height: 36px;
+    /* Размер шрифта */
+    font-size: 13px;
+  }
+  .testing #actions {
+    /* Внешний отступ сверху */
+    margin-top: 5px;
+  }
+  .testing #actions button {
+    /* Минимальная высота */
+    min-height: 36px;
+  }
+  .testing .voicebar {
+    /* Расстояние между элементами сетки или flex */
+    gap: 4px;
+  }
+  .hint {
+    /* Размер шрифта */
+    font-size: 12px;
+  }
+}
+
+/* Орочья победа: тёмная модальная карточка с небольшими лаймовыми акцентами. */
+#victory {
+  /* Включаем рамку и отступы в заданный размер */
+  box-sizing: border-box;
+  /* Ширина */
+  width: min(420px, calc(100vw - 30px));
+  /* Максимальная высота */
+  max-height: calc(100vh - 26px);
+  /* Цвет или слой фона */
+  background: #12180f;
+  /* Цвет текста */
+  color: var(--ink);
+  /* Толщина, стиль и цвет рамки */
+  border: 1px solid #718a46;
+  /* Скругление углов */
+  border-radius: 20px;
+  /* Выравнивание текста */
+  text-align: center;
+  /* Внутренние отступы */
+  padding: 24px 19px 17px;
+  /* Как обрабатывается выход содержимого за границы */
+  overflow: auto;
+  /* Мягкая тень */
+  box-shadow: 0 12px 50px #000b;
+}
+#victory::backdrop {
+  /* Цвет или слой фона */
+  background: #000c;
+}
+#victory .reward-close {
+  /* Способ позиционирования */
+  position: absolute;
+  /* Смещение сверху */
+  top: 8px;
+  /* Смещение справа */
+  right: 9px;
+  /* Размер шрифта */
+  font-size: 26px;
+  /* Высота строки */
+  line-height: 1;
+  /* Ширина */
+  width: 36px;
+  /* Высота */
+  height: 36px;
+  /* Минимальная высота */
+  min-height: 36px;
+  /* Внутренние отступы */
+  padding: 0;
+  /* Скругление углов */
+  border-radius: 50%;
+}
+.reward-medal {
+  /* Цвет текста */
+  color: #c3e474;
+  /* Насыщенность шрифта */
+  font-weight: 800;
+  /* Размер шрифта */
+  font-size: 12px;
+  /* Промежуток между буквами */
+  letter-spacing: 0.13em;
+}
+#victory h2 {
+  /* Размер шрифта */
+  font-size: 23px;
+  /* Внешние отступы */
+  margin: 9px 10px 6px;
+  /* Высота строки */
+  line-height: 1.2;
+}
+.grot {
+  /* Способ размещения элемента и дочерних элементов */
+  display: block;
+  /* Ширина */
+  width: min(230px, 60vw);
+  /* Высота */
+  height: auto;
+  /* Внешние отступы */
+  margin: 8px auto;
+  /* Скругление углов */
+  border-radius: 16px;
+  /* Цвет или слой фона */
+  background: #0b0d0a;
+  /* Как изображение вписывается в отведённый размер */
+  object-fit: contain;
+}
+.reward-waaagh {
+  /* Размер шрифта */
+  font-size: 28px;
+  /* Промежуток между буквами */
+  letter-spacing: 0.09em;
+  /* Насыщенность шрифта */
+  font-weight: 900;
+  /* Цвет текста */
+  color: #c3e474;
+  /* Высота строки */
+  line-height: 1.15;
+}
+#rewardPoints {
+  /* Размер шрифта */
+  font-size: 15px;
+  /* Цвет текста */
+  color: #d3e4bb;
+  /* Внешние отступы */
+  margin: 7px 0 12px;
+  /* Насыщенность шрифта */
+  font-weight: 700;
+}
+#victory .row button {
+  /* Минимальная ширина */
+  min-width: 0;
+  /* Размер шрифта */
+  font-size: 14px;
+}
+/* Адаптация оформления к размеру экрана или настройкам доступности. */
+@media (prefers-reduced-motion: reduce) {
+  .grot {
+    /* Подмена содержимого, например статичная картинка при reduced-motion */
+    content: url("gretchin-still.png");
+  }
+}
